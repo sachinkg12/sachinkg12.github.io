@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-08",
   "person": {
     "name": "Sachin Gupta",
     "role": "Backend engineer & independent researcher",
@@ -16,7 +16,8 @@
       "scholar": "https://scholar.google.com/citations?user=sVZi4aoAAAAJ&hl=en",
       "sessionize": "https://sessionize.com/sachin-gupta/",
       "arxiv": "https://arxiv.org/a/gupta_s_12.html",
-      "mentoring": "https://adplist.org/mentors/sachin-gupta-mpepaxnr"
+      "mentoring": "https://adplist.org/mentors/sachin-gupta-mpepaxnr",
+      "hackernoon": "https://hackernoon.com/u/sachingupta"
     }
   },
   "projects": [
@@ -1035,5 +1036,25 @@
         "displayDate": "Oct 2026"
       }
     ]
-  }
+  },
+  "tradeArticles": [
+    {
+      "id": "hackernoon-java-cache-memory",
+      "title": "You Cleared the Java Cache - Why Is the Memory Still There?",
+      "date": "2026-12-03",
+      "url": "https://hackernoon.com/you-cleared-the-java-cache-why-is-the-memory-still-there",
+      "description": "A synthetic Java heap experiment shows how a queued task keeps a 32 MiB report alive after a cache is cleared, and why retained size can increase without another payload allocation.",
+      "author": "Sachin Gupta",
+      "publisher": "HackerNoon"
+    },
+    {
+      "id": "hackernoon-ai-fraud-filter",
+      "title": "Your AI Fraud Filter Might Be Flagging the Wrong Messages",
+      "date": "2026-11-28",
+      "url": "https://hackernoon.com/your-ai-fraud-filter-might-be-flagging-the-wrong-messages",
+      "description": "An audit of saved predictions on 1,393 Indian text messages explains false alarms, prompt tradeoffs, and why a fraud label should be evaluated separately from the decision to hide a message.",
+      "author": "Sachin Gupta",
+      "publisher": "HackerNoon"
+    }
+  ]
 }

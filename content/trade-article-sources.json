@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-08",
+  "authorProfile": "https://hackernoon.com/u/sachingupta",
+  "articles": [
+    {
+      "id": "hackernoon-java-cache-memory",
+      "url": "https://hackernoon.com/you-cleared-the-java-cache-why-is-the-memory-still-there",
+      "publicationDate": "2026-12-03",
+      "byline": "Sachin Gupta"
+    },
+    {
+      "id": "hackernoon-ai-fraud-filter",
+      "url": "https://hackernoon.com/your-ai-fraud-filter-might-be-flagging-the-wrong-messages",
+      "publicationDate": "2026-11-28",
+      "byline": "Sachin Gupta"
+    }
+  ]
+}

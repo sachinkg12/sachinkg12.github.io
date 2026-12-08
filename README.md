@@ -56,3 +56,9 @@ The personal desk illustration was created with the built-in ImageGen tool, usin
 `service.status` distinguishes `Completed`, `Pending`, and `Appointed`. Unknown appointment workloads use `papers: null`; they are not zero reviews. The public manuscript-review total includes all recorded paper workloads and does not claim they are all completed. Completion status remains in source metadata. Missing counts display as a dash. Optional `workloadUnit` preserves scope such as smoke-test evaluations.
 
 To compare the portfolio's records with the writing-site checkout, run `node scripts/check-review-sync.mjs /absolute/path/to/writing-site`. The writing site uses its existing `gray-matter` dependency and optional `reviewStatus` and `reviewKind` metadata. The comparison checks role coverage, paper counts, and status. CPAL remains unpublished and excluded until requested.
+
+## Trade articles across both websites
+
+`tradeArticles` in `content/portfolio.json` lists externally published practitioner articles, separately from research papers. Each record preserves the publisher's title, publication date, author, summary, and original URL. The home and research pages render these records, including their authorship metadata; the article text stays on the publisher's site.
+
+When updating these records and the writing site's matching `content/activity/*.mdx` entries, run `node scripts/check-article-sync.mjs /absolute/path/to/writing-site` to check titles, dates, authors, publishers, summaries, URLs, and the total. Publication sources are recorded in `content/trade-article-sources.json`.
