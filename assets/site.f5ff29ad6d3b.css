@@ -28,3 +28,7 @@
 .section-cta:hover{background:#173f29;border-color:#173f29}
 .section-cta:active{background:#102d1d;border-color:#102d1d}
 .section-cta:focus-visible{outline:2px dashed var(--forest);outline-offset:11px}
+
+.mentee-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0}.mentee-quotes figure{margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}.mentee-quotes blockquote{margin:0 0 18px;font-size:18px;line-height:1.6}.mentee-quotes figcaption{font-size:12px;line-height:1.7}@media(max-width:760px){.mentee-quotes{grid-template-columns:1fr;gap:28px}}
+
+.media-mention{border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:24px}.media-mention h3{font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1.25}.media-mention h3 a:hover{text-decoration:underline;text-underline-offset:5px}.media-mention>p:not(.meta){max-width:850px;color:var(--muted)}
