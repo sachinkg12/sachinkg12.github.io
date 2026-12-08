@@ -37,7 +37,7 @@
       "docs": "https://sachinkg12.github.io/heaplens/",
       "install": "https://marketplace.visualstudio.com/items?itemName=guptasachinn.heaplens",
       "paper": "https://doi.org/10.1145/3837729.3840479",
-      "status": "Open source · Published tool paper",
+      "status": "Open source \u00b7 Published tool paper",
       "problem": "A large heap dump can show which objects occupy memory without making it easy to investigate why those objects remain reachable or to find the relevant source code.",
       "approach": "A shared Rust engine parses HPROF files and builds the reference graph. The interfaces expose class histograms, dominator trees, reference paths, snapshot comparison, and HeapQL queries. Source navigation connects investigation back to Java code.",
       "result": "Released as installable developer tools, with a tool paper in the SPLASH/ISSTA 2026 companion proceedings. The paper reports timing and peak memory on dumps up to 14.8 GB.",
@@ -62,10 +62,10 @@
       "source": "https://github.com/sachinkg12/trace",
       "docs": "https://sachinkg12.github.io/trace/",
       "paper": "https://aclanthology.org/2026.groundlm-1.86/",
-      "status": "Open source · Published workshop paper",
+      "status": "Open source \u00b7 Published workshop paper",
       "authors": "Sachin Gupta and Divya Godara",
       "problem": "Finding the relevant paper does not guarantee that an answer identifies the right source object or matches the required answer structure.",
-      "approach": "Preserve the question’s targets through retrieval, select papers that cover those targets, locate attributed source objects, produce a typed answer, and validate the paper–evidence relationship and output schema.",
+      "approach": "Preserve the question\u2019s targets through retrieval, select papers that cover those targets, locate attributed source objects, produce a typed answer, and validate the paper\u2013evidence relationship and output schema.",
       "result": "A published GroundLM 2026 workshop system paper and public full-generation architecture, configuration, data-fetch utilities, tests, and reproduction guide.",
       "limit": "The public release provides the full-generation architecture, not the exact composed official prediction file. Hosted model changes can alter generated results.",
       "sources": [
@@ -74,7 +74,7 @@
       ],
       "visualSuggestion": {
         "kind": "concept",
-        "label": "Scientific question → target papers → attributed evidence → typed answer",
+        "label": "Scientific question \u2192 target papers \u2192 attributed evidence \u2192 typed answer",
         "note": "Use a labeled concept diagram in the same split-card visual style as other projects. Public architecture SVG is available in assets/trace-architecture.svg; it is not an application screenshot."
       }
     },
@@ -93,14 +93,14 @@
       "source": "https://github.com/sachinkg12/RouteGuard",
       "docs": "https://sachinkg12.github.io/RouteGuard/",
       "artifact": "https://doi.org/10.5281/zenodo.22609128",
-      "status": "Open source · Published conference paper",
+      "status": "Open source \u00b7 Published conference paper",
       "paperStatus": "Published",
       "paperTitle": "Cost-Aware Abstention for LLM-Based IT Ticket Classification",
       "authors": "Sachin Gupta",
       "problem": "A confidence score can be well calibrated while still failing to distinguish correct predictions from incorrect ones. Wrong automatic routing may also cost more than a deferral.",
       "approach": "Keep prediction, confidence estimation, abstention policy, and cost evaluation separate. Select thresholds on calibration data, then evaluate the fixed policy once on held-out test data.",
       "result": "A public offline evaluation framework and versioned artifact, accompanying a full paper at IEEE ICTAI 2026. A manuscript is available on arXiv; the software artifact is archived separately on Zenodo.",
-      "limit": "This is an evaluation framework, not a production routing service. Its illustrative costs are not an estimate of an organization’s real costs. The synthetic quickstart checks execution and does not reproduce the paper’s empirical results.",
+      "limit": "This is an evaluation framework, not a production routing service. Its illustrative costs are not an estimate of an organization\u2019s real costs. The synthetic quickstart checks execution and does not reproduce the paper\u2019s empirical results.",
       "sources": [
         "https://github.com/sachinkg12/RouteGuard",
         "https://sachinkg12.github.io/RouteGuard/",
@@ -108,7 +108,7 @@
       ],
       "visualSuggestion": {
         "kind": "concept",
-        "label": "Classifier → confidence → auto-route or human triage → expected cost",
+        "label": "Classifier \u2192 confidence \u2192 auto-route or human triage \u2192 expected cost",
         "note": "No public app dashboard exists; do not fabricate one. Use a labeled concept diagram. Do not classify the Zenodo artifact DOI as the paper DOI."
       },
       "paper": "https://arxiv.org/abs/2610.31657"
@@ -127,7 +127,7 @@
       ],
       "source": "https://github.com/sachinkg12/SlideSherlock",
       "paper": "https://aclanthology.org/2026.groundlm-1.78/",
-      "status": "Open source · Published workshop paper",
+      "status": "Open source \u00b7 Published workshop paper",
       "problem": "A fluent narration can introduce facts that were never present in the source slides. Reading bullets verbatim avoids some risks but often makes a poor explanation.",
       "approach": "Extract slide content into an evidence index, generate narration linked to that content, apply heuristic checks, and use a template fallback when needed. Assemble the narration and rendered slides into video.",
       "result": "Released as a Python package and Docker-based application. The GroundLM 2026 workshop paper evaluates narration over 30 decks and 279 slides.",
@@ -151,7 +151,7 @@
       ],
       "source": "https://github.com/sachinkg12/yukti",
       "paper": "https://aclanthology.org/2026.groundlm-1.5/",
-      "status": "Open source · Research application",
+      "status": "Open source \u00b7 Research application",
       "problem": "An explanation of a recommendation can sound convincing while disagreeing with the constraints, arithmetic, or selected result of the underlying optimizer.",
       "approach": "Use mixed-integer programming for the portfolio decision, record the solver evidence, then check the identifiers, entities, numbers, and claim types used in the explanation.",
       "result": "A modular application and comparison framework for optimization methods. The related VERITYGATE paper studies schema-level checks for narrations over structured evidence.",
@@ -174,7 +174,7 @@
         "LangChain4j"
       ],
       "source": "https://github.com/sachinkg12/agenttrustci",
-      "status": "Open source · Research prototype",
+      "status": "Open source \u00b7 Research prototype",
       "problem": "An agent can produce a correct final answer while calling a forbidden tool, inventing a value, or taking actions in the wrong order. Output-only tests miss those differences.",
       "approach": "Encode expectations in test cases, replay tool-call traces, and check policy, answer support, and the permitted sequence of actions with deterministic validators.",
       "result": "A self-contained Java framework and authored regression cases used in talks on agent governance. The associated manuscript is recorded as accepted at ICCA 2026.",
@@ -198,7 +198,7 @@
         "OpenAPI"
       ],
       "source": "https://github.com/sachinkg12/toolcontractgate",
-      "status": "Open source · Research prototype",
+      "status": "Open source \u00b7 Research prototype",
       "problem": "Authentication identifies a caller, but it does not establish that a requested tool, payload, scope, or API version matches the action that was approved.",
       "approach": "Place a validation gateway between agent intent and tool execution. Resolve a versioned contract, validate the requested tool and payload, check caller scope and limits, and return an allow, review, or block decision with a reason.",
       "result": "An executable gateway, agent runner, and local deployment configuration. The associated manuscript is recorded as accepted at ICCA 2026, with recorded talks demonstrating the design.",
@@ -234,7 +234,7 @@
         "https://ictai.computer.org/2026/wp-content/uploads/sites/7/2026/10/ICTAI-Conference-Program.pdf",
         "https://www.scrs.in/conference/scis2026/speaker/talk/23367"
       ],
-      "verificationNote": "The official ICTAI 2026 program lists paper 552, exact title and Gupta Sachin, as a full paper in Session 12B on November 2. The current public GitHub author profile (README updated November 8, 2026) identifies it as published and links to the official IEEE Computer Society proceedings PDF. The official SCIS 2026 keynote biography independently carries the author’s publication statement. The RouteGuard README was last updated September 10 and still says accepted, so it is older. The publisher PDF returned HTTP 401 in this audit; its final DOI, pages, and exact publication date were not independently read. Do not substitute the Zenodo software DOI for a paper DOI.",
+      "verificationNote": "The official ICTAI 2026 program lists paper 552, exact title and Gupta Sachin, as a full paper in Session 12B on November 2. The current public GitHub author profile (README updated November 8, 2026) identifies it as published and links to the official IEEE Computer Society proceedings PDF. The official SCIS 2026 keynote biography independently carries the author\u2019s publication statement. The RouteGuard README was last updated September 10 and still says accepted, so it is older. The publisher PDF returned HTTP 401 in this audit; its final DOI, pages, and exact publication date were not independently read. Do not substitute the Zenodo software DOI for a paper DOI.",
       "conferenceDate": "2026-11-02",
       "conferencePaperId": "552",
       "statusEvidence": "Official conference program plus newer public author profile and official keynote biography; publisher full text access restricted.",
@@ -246,9 +246,9 @@
       "short": "HeapLens",
       "title": "HeapLens: An IDE-Integrated Tool for Heap Dump Analysis with In-Editor Source Bridging and LLM-Assisted Diagnosis",
       "authors": "Sachin Gupta",
-      "venue": "SPLASH/ISSTA 2026 · Tool Demonstrations",
+      "venue": "SPLASH/ISSTA 2026 \u00b7 Tool Demonstrations",
       "venueFull": "Companion Proceedings of the 2026 ACM SIGPLAN International Conference on Systems, Programming, Languages, and Applications: Software for Humanity",
-      "pages": "80–84",
+      "pages": "80\u201384",
       "year": 2026,
       "status": "Published",
       "type": "Tool paper",
@@ -269,9 +269,9 @@
       "short": "VERITYGATE",
       "title": "VERITYGATE: A Four-Gate Schema-Level Faithfulness Framework and Paired Benchmark for Grounded LLM Narrations over Structured Evidence",
       "authors": "Sachin Gupta",
-      "venue": "GroundLM 2026 · Workshop at EMNLP",
+      "venue": "GroundLM 2026 \u00b7 Workshop at EMNLP",
       "venueFull": "Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)",
-      "pages": "56–71",
+      "pages": "56\u201371",
       "year": 2026,
       "status": "Published",
       "type": "Workshop paper",
@@ -293,9 +293,9 @@
       "short": "TRACE",
       "title": "TRACE: Target-Aware Retrieval, Attributed Evidence, and Contract-Constrained Extraction for LitTraceQA",
       "authors": "Sachin Gupta and Divya Godara",
-      "venue": "GroundLM 2026 · Workshop at EMNLP",
+      "venue": "GroundLM 2026 \u00b7 Workshop at EMNLP",
       "venueFull": "Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)",
-      "pages": "1179–1186",
+      "pages": "1179\u20131186",
       "year": 2026,
       "status": "Published",
       "type": "Workshop paper",
@@ -318,9 +318,9 @@
       "short": "Evidence-indexed slide narration",
       "title": "Evidence-Indexed Slide Narration With Heuristic Checks and Template Fallback",
       "authors": "Sachin Gupta",
-      "venue": "GroundLM 2026 · Workshop at EMNLP",
+      "venue": "GroundLM 2026 \u00b7 Workshop at EMNLP",
       "venueFull": "Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)",
-      "pages": "1116–1123",
+      "pages": "1116\u20131123",
       "year": 2026,
       "status": "Published",
       "type": "Workshop paper",
@@ -339,9 +339,9 @@
       "short": "Evaluating financial SMS alerts",
       "title": "Default Zero-Shot LLM APIs Over-Flag Indian Financial SMS: A Policy-Aligned Benchmark and Template-Level Pre-Deployment Audit",
       "authors": "Sachin Gupta",
-      "venue": "GroundLM 2026 · Workshop at EMNLP",
+      "venue": "GroundLM 2026 \u00b7 Workshop at EMNLP",
       "venueFull": "Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)",
-      "pages": "1124–1136",
+      "pages": "1124\u20131136",
       "year": 2026,
       "status": "Published",
       "type": "Workshop paper",
@@ -358,9 +358,9 @@
       "short": "EVICALC",
       "title": "Evidence First, Arithmetic Second: A System Report and Failure Analysis for DOCSEM",
       "authors": "Divya Godara and Sachin Gupta",
-      "venue": "DocInsights 2026 · Workshop at EMNLP",
+      "venue": "DocInsights 2026 \u00b7 Workshop at EMNLP",
       "venueFull": "The Proceedings of Workshop on Document Intelligence and Understanding",
-      "pages": "460–464",
+      "pages": "460\u2013464",
       "year": 2026,
       "status": "Published",
       "type": "Workshop paper",
@@ -450,7 +450,7 @@
       "event": "SCIS 2026",
       "title": "Reliable AI Agents: Regression Testing and Runtime Tool Contracts",
       "date": "2026-11-21",
-      "dateLabel": "Conference: 21–22 November 2026",
+      "dateLabel": "Conference: 21\u201322 November 2026",
       "topic": "Agent reliability",
       "description": "Connect regression tests, versioned tool contracts, and outcome verification: what to test before deployment, what to check before an action, and what evidence supports completion.",
       "url": "https://www.scrs.in/conference/scis2026/speaker/talk/23367",
@@ -459,7 +459,7 @@
     },
     {
       "id": "reviewdebt",
-      "event": "AI Engineer World’s Fair",
+      "event": "AI Engineer World\u2019s Fair",
       "title": "ReviewDebt: a practical framework for scoring every pull request",
       "date": "2026-06-29",
       "topic": "Code review",
@@ -471,7 +471,7 @@
     },
     {
       "id": "feature-flags",
-      "event": "AI Engineer World’s Fair",
+      "event": "AI Engineer World\u2019s Fair",
       "title": "Agents Need Feature Flags",
       "date": "2026-06-29",
       "topic": "Agent controls",
@@ -555,25 +555,25 @@
   ],
   "career": [
     {
-      "period": "2021–present",
+      "period": "2021\u2013present",
       "role": "Member of Technical Staff 2",
       "org": "eBay",
       "description": "Billing infrastructure, seller-and-balance migration, public API reliability, and AI enablement across data contracts and reconciliation."
     },
     {
-      "period": "2015–2021",
+      "period": "2015\u20132021",
       "role": "Senior Java Developer",
       "org": "Tata Consultancy Services",
       "description": "Specialty-pharmacy systems for Walgreens, including prescription tracking, near real-time integration, reporting, and manufacturer-contract compliance."
     },
     {
-      "period": "2012–2015",
+      "period": "2012\u20132015",
       "role": "Java Developer",
       "org": "Tata Consultancy Services",
       "description": "Walgreens merchandising applications for store and planogram setup and competitor pricing."
     },
     {
-      "period": "2011–2012",
+      "period": "2011\u20132012",
       "role": "Java Developer",
       "org": "Tata Consultancy Services",
       "description": "Electronic shareholder voting for NSDL, including secure input handling and functional and database testing."
@@ -812,7 +812,7 @@
       "title": "IEEE SoutheastCon 2027",
       "role": "Technical program committee",
       "type": "Peer review",
-      "papers": 10,
+      "papers": 13,
       "date": "2026-07-08",
       "url": "https://ieeesoutheastcon.org/",
       "scope": "IEEE Region 3 conference",
@@ -898,8 +898,9 @@
       "year": 2027,
       "url": "https://www2027.thewebconf.org/",
       "scope": "Research Track",
-      "status": "Pending",
-      "writeup": "https://www.guptasachinn.com/activities/thewebconf-2027"
+      "status": "Completed",
+      "writeup": "https://www.guptasachinn.com/activities/thewebconf-2027",
+      "completedYear": 2026
     },
     {
       "id": "aaai-trust4rsi-agent-2027",
@@ -954,10 +955,10 @@
       "type": "Peer review",
       "papers": null,
       "date": null,
-      "dateLabel": "May 31–Jun 3, 2027",
+      "dateLabel": "May 31\u2013Jun 3, 2027",
       "year": 2027,
       "url": "https://conf.researchr.org/committee/xp-2027/xp-2027-industry---practice-program-committee",
-      "scope": "Industry & Practice track · Tampere, Finland",
+      "scope": "Industry & Practice track \u00b7 Tampere, Finland",
       "status": "Appointed",
       "writeup": "https://www.guptasachinn.com/activities/xp-2027-industry-practice"
     },
@@ -967,14 +968,47 @@
       "title": "ICPC 2027 Tool Demonstration",
       "role": "Program committee member",
       "type": "Peer review",
-      "papers": null,
+      "papers": 3,
       "date": null,
       "dateLabel": "2027 appointment",
       "year": 2027,
       "url": "https://icpc2027-td.hotcrp.com/users/pc",
       "scope": "Tool Demonstration track",
-      "status": "Appointed",
-      "writeup": "https://www.guptasachinn.com/activities/icpc-2027-tool-demonstration"
+      "status": "Completed",
+      "writeup": "https://www.guptasachinn.com/activities/icpc-2027-tool-demonstration",
+      "completedYear": 2026
+    },
+    {
+      "id": "taimma-2027",
+      "parent": "TAIMMA",
+      "title": "TAIMMA 2027",
+      "role": "Peer reviewer",
+      "type": "Peer review",
+      "papers": 3,
+      "date": "2026-12-08",
+      "dateLabel": "Dec 2026",
+      "url": "https://www.taimma-conf.org/",
+      "scope": "First International Conference on Transformative Applied Informatics and Mixed-Methods Analytics",
+      "status": "Completed",
+      "writeup": "https://www.guptasachinn.com/activities/taimma-2027",
+      "year": 2027,
+      "completedYear": 2026
+    },
+    {
+      "id": "spf-llm-2027",
+      "parent": "AAAI",
+      "title": "SPF-LLM (AAAI 2027)",
+      "role": "Peer reviewer",
+      "type": "Peer review",
+      "papers": 1,
+      "date": null,
+      "dateLabel": "Dec 2026",
+      "url": "https://spf-llm-2026.github.io/spf-llm-workshop.github.io/",
+      "scope": "Security & Privacy Foundations for Large Language Models",
+      "status": "Completed",
+      "writeup": "https://www.guptasachinn.com/activities/spf-llm-2027",
+      "year": 2027,
+      "completedYear": 2026
     }
   ],
   "writing": [
@@ -985,10 +1019,10 @@
       "tag": "Retrieval & evidence"
     },
     {
-      "title": "The Trust Gap: What Confidential Computing Doesn’t Cover",
+      "title": "The Trust Gap: What Confidential Computing Doesn\u2019t Cover",
       "description": "A poster on the application-layer controls needed around agent tool access.",
       "url": "https://www.guptasachinn.com/activities/confidential-computing-summit-2026",
-      "tag": "Poster · Confidential Computing Summit"
+      "tag": "Poster \u00b7 Confidential Computing Summit"
     },
     {
       "title": "Prompt Drift Kills: How to Make Prompts Stable",
@@ -1001,9 +1035,9 @@
     {
       "id": "ccs-poster",
       "event": "Confidential Computing Summit",
-      "title": "The Trust Gap: What Confidential Computing Doesn’t Cover",
+      "title": "The Trust Gap: What Confidential Computing Doesn\u2019t Cover",
       "date": "2026-06-23",
-      "dateLabel": "23–24 June 2026",
+      "dateLabel": "23\u201324 June 2026",
       "topic": "Poster presentation",
       "description": "A poster on the application-layer tests and controls needed around agent tool access.",
       "url": "https://events.linuxfoundation.org/confidential-computing-summit/features/poster-sessions/",
@@ -1035,7 +1069,284 @@
         "date": "2026-10",
         "displayDate": "Oct 2026"
       }
-    ]
+    ],
+    "reviews": [
+      {
+        "id": "career-questions-clarity",
+        "menteeRole": "Student",
+        "date": "2026-12-06",
+        "topic": "Career questions",
+        "quote": "Very insightful session. Got great answers for the career related question which literally confused.",
+        "pullQuote": "Very insightful session.",
+        "skills": [
+          "Amazing communicator",
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "resume-problem-solving-time-management",
+        "menteeRole": "Administration and customer service professional",
+        "date": "2026-12-05",
+        "topic": "Resume, problem-solving, and time management",
+        "quote": "He helped me improve my resume and also shared valuable advice on problem-solving and time management.",
+        "pullQuote": "valuable advice on problem-solving and time management",
+        "skills": [
+          "Amazing communicator",
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "us-job-search-networking",
+        "menteeRole": "Assistant manager",
+        "date": "2026-12-04",
+        "topic": "U.S. job search and networking",
+        "quote": "His practical advice on job search strategies, effective networking, and leveraging AI skills to stay relevant in today's competitive job market was particularly helpful.",
+        "pullQuote": "practical advice on job search strategies, effective networking, and leveraging AI skills",
+        "skills": [
+          "Amazing communicator",
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "resume-feedback-open-conversation",
+        "menteeRole": "Student",
+        "date": "2026-11-16",
+        "topic": "Resume feedback",
+        "quote": "I was not expecting such a friendly conversation and here I was able to actually open myself to the fullest and get the best feedback on my resume so far.",
+        "pullQuote": "get the best feedback on my resume so far",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "soft-skills-english-linkedin",
+        "menteeRole": "CAD and CAE engineer",
+        "date": "2026-11-11",
+        "topic": "Communication and professional networking",
+        "quote": "He took the time to understand my background and provided amazing, actionable advice on enhancing my soft skills, English speaking, and networking on LinkedIn.",
+        "pullQuote": "actionable advice on enhancing my soft skills, English speaking, and networking on LinkedIn",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "career-plan-ai-tools",
+        "menteeRole": "QA tester",
+        "date": "2026-11-09",
+        "topic": "Career planning and AI tools",
+        "quote": "He provided motivational support and practical problem-solving strategies, using clear examples to enhance my understanding of AI tools.",
+        "pullQuote": "using clear examples to enhance my understanding of AI tools",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "coding-interview-strategies",
+        "menteeRole": "Recent graduate",
+        "date": "2026-11-07",
+        "topic": "Coding interview strategy",
+        "quote": "His amazing communication and deep subject knowledge equipped me with effective strategies for tackling coding interview challenges. His supportive and motivational approach significantly boosted my confidence.",
+        "pullQuote": "effective strategies for tackling coding interview challenges",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "understanding-the-bigger-picture",
+        "menteeRole": "Programmer analyst trainee",
+        "date": "2026-10-13",
+        "topic": "Understanding the bigger picture",
+        "quote": "He extended our 30-minute call to 1.2 hours just to give me the attention and guidance I needed. Instead of just answering my questions surface-level, he thoughtfully broadened the scope of his explanations to make sure I truly understood the bigger picture.",
+        "pullQuote": "broadened the scope of his explanations to make sure I truly understood the bigger picture",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "precision-and-next-steps",
+        "menteeRole": "Early-career job seeker",
+        "date": "2026-10-12",
+        "topic": "Precision and concrete next steps",
+        "quote": "They guided me in understanding the importance of precision in my work and provided a clear breakdown of the steps needed to achieve my goals.",
+        "pullQuote": "a clear breakdown of the steps needed to achieve my goals",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "behavioral-interview-mindset",
+        "menteeRole": "University student",
+        "date": "2026-10-12",
+        "topic": "Behavioral interview preparation",
+        "quote": "Sachin helped me prepare for behavioral interviews and shared so many valuable insights, not just on how to answer questions, but also on how to approach interviews with a different mindset.",
+        "pullQuote": "not just on how to answer questions, but also on how to approach interviews with a different mindset",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "understanding-what-i-need",
+        "menteeRole": "Founding engineer",
+        "date": "2026-10-10",
+        "topic": "Focus areas and improvements",
+        "quote": "Sachin understood me and what i am looking for very well and provided very suggestions and improvements which i needed to focus on. He was very helpful",
+        "pullQuote": "understood me and what i am looking for very well",
+        "skills": [
+          "Technically competent",
+          "Amazing problem solver"
+        ]
+      },
+      {
+        "id": "placement-preparation",
+        "menteeRole": "Student preparing for placements",
+        "date": "2026-10-10",
+        "topic": "Career direction and placement preparation",
+        "quote": "He shared practical advice on career direction, the skills to focus on, and placement preparation. I really appreciated how patiently he explained things and offered suggestions that were relevant to my situation.",
+        "pullQuote": "practical advice on career direction, the skills to focus on, and placement preparation",
+        "skills": [
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent",
+          "Amazing communicator"
+        ]
+      },
+      {
+        "id": "practice-roadmap",
+        "menteeRole": "Software engineer",
+        "date": "2026-10-04",
+        "topic": "Preparation gaps and a practice roadmap",
+        "quote": "His amazing communication skills and deep subject knowledge helped me identify key areas for improvement in my preparation. We tackled sample problems together, and he provided a clear roadmap for achieving better results.",
+        "pullQuote": "We tackled sample problems together, and he provided a clear roadmap",
+        "skills": [
+          "Amazing communicator",
+          "Amazing problem solver",
+          "Very motivational",
+          "Technically competent"
+        ]
+      },
+      {
+        "id": "interview-strategy-confidence",
+        "menteeRole": "Software engineering intern",
+        "date": "2026-10-04",
+        "topic": "Interview strategy",
+        "quote": "He guided me through interview strategies with exceptional problem-solving techniques and motivation, helping me gain confidence and clarity.",
+        "pullQuote": "helping me gain confidence and clarity",
+        "skills": [
+          "Technically competent",
+          "Amazing problem solver"
+        ]
+      },
+      {
+        "id": "interview-action-points",
+        "menteeRole": "Software engineer",
+        "date": "2026-10-01",
+        "topic": "Interview improvement",
+        "quote": "He gave me real action point about what to do to improve myself in interview, not a vague advice. It was really helpful.",
+        "pullQuote": "real action point about what to do to improve myself in interview, not a vague advice",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Constructive"
+        ]
+      },
+      {
+        "id": "starting-out-in-ai-ml",
+        "menteeRole": "AI intern",
+        "date": "2026-09-30",
+        "topic": "Resume, career direction, and starting out in AI/ML",
+        "quote": "He took the time to understand my background, answered every question in depth, and shared practical, insightful advice around my resume, career direction, and starting out in AI/ML. I especially appreciated how he explained the technical side clearly while still keeping the conversation very practical.",
+        "pullQuote": "shared practical, insightful advice around my resume, career direction, and starting out in AI/ML",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Tactful",
+          "Approachable",
+          "Insightful",
+          "Professional",
+          "Clear"
+        ]
+      },
+      {
+        "id": "mock-interview-prep",
+        "menteeRole": "Technical operations lead",
+        "date": "2026-09-30",
+        "topic": "Mock interview and question practice",
+        "quote": "Sachin is so nice that he took time to review my profile and my question even before the session. Sachin spend time directly mock interview me, and share common quesiton that i should practice on.",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Analytical",
+          "Positive attitude",
+          "Tactful",
+          "Detail-oriented",
+          "Professional"
+        ],
+        "pullQuote": "he took time to review my profile and my question even before the session"
+      },
+      {
+        "id": "ai-backend-system-design",
+        "menteeRole": "Software engineering student",
+        "date": "2026-09-27",
+        "topic": "AI, backend, and system design",
+        "quote": "Every question I asked was answered in detail with real-life examples. The mentor was truly amazing, especially in connecting AI, backend development, and system design and explaining how they work together.",
+        "skills": [
+          "Technically competent",
+          "Amazing problem solver",
+          "Analytical",
+          "Detail-oriented",
+          "Mindful",
+          "Professional",
+          "Resourceful"
+        ],
+        "pullQuote": "Every question I asked was answered in detail with real-life examples"
+      },
+      {
+        "id": "career-direction",
+        "menteeRole": "Recent graduate",
+        "date": "2026-08-15",
+        "topic": "Career direction and what to focus on next",
+        "quote": "He listened to my questions and shared some really practical advice based on his own experience. I really appreciated how openly he shared his thoughts and gave me a clearer perspective on my career and what I should focus on next.",
+        "skills": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Positive attitude",
+          "Insightful",
+          "Honest",
+          "Clear",
+          "Encouraging"
+        ],
+        "pullQuote": "gave me a clearer perspective on my career and what I should focus on next"
+      },
+      {
+        "id": "building-a-clear-plan",
+        "menteeRole": "Master's student",
+        "date": "2026-08-15",
+        "topic": "Building a clear plan",
+        "quote": "He was available for additional time beyond what we had originally planned, and I really appreciated how knowledgeable and sharp he was. He was able to help me create a clear plan, and I\u2019m looking forward to connecting with him again.",
+        "skills": [
+          "Technically competent",
+          "Amazing problem solver",
+          "Positive attitude",
+          "Constructive",
+          "Approachable"
+        ],
+        "pullQuote": "He was able to help me create a clear plan"
+      }
+    ],
+    "buildersMentored": "50+"
   },
   "tradeArticles": [
     {
@@ -1043,7 +1354,7 @@
       "title": "You Cleared the Java Cache - Why Is the Memory Still There?",
       "date": "2026-12-03",
       "url": "https://hackernoon.com/you-cleared-the-java-cache-why-is-the-memory-still-there",
-      "description": "A synthetic Java heap experiment shows how a queued task keeps a 32 MiB report alive after a cache is cleared, and why retained size can increase without another payload allocation.",
+      "description": "Sachin Gupta's HackerNoon article uses a Java heap experiment to explain why clearing a cache can leave a 32 MiB report reachable through a queued task.",
       "author": "Sachin Gupta",
       "publisher": "HackerNoon"
     },
@@ -1052,9 +1363,31 @@
       "title": "Your AI Fraud Filter Might Be Flagging the Wrong Messages",
       "date": "2026-11-28",
       "url": "https://hackernoon.com/your-ai-fraud-filter-might-be-flagging-the-wrong-messages",
-      "description": "An audit of saved predictions on 1,393 Indian text messages explains false alarms, prompt tradeoffs, and why a fraud label should be evaluated separately from the decision to hide a message.",
+      "description": "Sachin Gupta's HackerNoon article examines false alarms in AI fraud filters using saved predictions on 1,393 Indian text messages.",
       "author": "Sachin Gupta",
       "publisher": "HackerNoon"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "zee-news-scis-2026",
+      "title": "University of Canberra and SCRS host International Sustainable Computing Conference, receive 1,160 Papers from 12 Countries",
+      "publisher": "Zee News English",
+      "author": "Priyanka Gupta",
+      "format": "Conference report",
+      "language": "English",
+      "date": "2026-11-25",
+      "description": "Zee News English names Sachin Gupta of eBay among the keynote speakers in its report on the Third International Conference on Sustainable Computing and Intelligent Systems (SCIS 2026).",
+      "href": "https://english.zeenews.com/industry-updates/article-university-of-canberra-and-scrs-host-international-sustainable-computing-conference-receive-1160-papers-from-12-countries-3163055",
+      "featured": true,
+      "featuredTitle": "SCIS 2026 keynote mentioned in Zee News",
+      "related": [
+        {
+          "label": "Official keynote record",
+          "href": "https://www.scrs.in/conference/scis2026/speaker/talk/23367"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
     }
   ]
 }

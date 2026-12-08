@@ -1,0 +1,5 @@
+# Mentee review excerpts
+
+Updated December 8, 2026 from the ADPList review text supplied by Sachin. Eleven submitted reviews were compared with the existing fourteen excerpts. Five were already present: coding interview strategies, understanding the bigger picture, precision and next steps, behavioral interview mindset, and placement preparation. Six missing reviews dated November 9, November 11, November 16, December 4, December 5, and December 6 were added, for twenty excerpts in total.
+
+The public data uses short verbatim excerpts with role attribution. It omits reviewer names, countries, employers, and the full reviews. Home and About show the latest three excerpts and link to the complete Highlights review collection on guptasachinn.com and the ADPList profile. The supplied “fifty plus builder method” wording was resolved against the existing “20+ Builders mentored” highlight. The highlight and CV now use “50+ Builders mentored”; sessions, minutes, and review counts remain separate measures.

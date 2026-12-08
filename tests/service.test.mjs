@@ -31,20 +31,28 @@ test('unknown appointment workloads remain unknown and recorded scope is preserv
 test('the reconciled service inventory and CV include every active role without CPAL', () => {
   const records = JSON.parse(readFileSync(new URL('../content/portfolio.json', import.meta.url))).service;
   const summary = serviceSummary(records);
-  assert.equal(summary.roles, 29);
-  assert.equal(summary.completedReviewCount, 64);
-  assert.equal(summary.pendingReviewCount, 3);
-  assert.equal(summary.manuscriptReviewCount, 67);
-  assert.equal(summary.activeRoles, 3);
-  assert.equal(records.find(r => r.id === 'southeastcon-2027').papers, 10);
+  assert.equal(summary.roles, 31);
+  assert.equal(summary.completedReviewCount, 77);
+  assert.equal(summary.pendingReviewCount, 0);
+  assert.equal(summary.manuscriptReviewCount, 77);
+  assert.equal(summary.activeRoles, 1);
+  assert.equal(records.find(r => r.id === 'southeastcon-2027').papers, 13);
   assert.equal(records.some(r => /cpal/i.test(r.id)), false);
   const html = renderCvService(records);
   for (const record of records.filter(r => r.papers === null)) {
     assert.ok(html.includes(`data-cv-appointment="${record.id}"`));
   }
-  assert.ok(html.includes('IEEE SoutheastCon 2027 (10)'));
+  assert.ok(html.includes('IEEE SoutheastCon 2027 (13)'));
+  assert.ok(html.includes('SPF-LLM (AAAI 2027) (1)'));
+  assert.equal(records.find(r => r.id === 'spf-llm-2027').status, 'Completed');
+  assert.ok(html.includes('TAIMMA 2027 (3)'));
+  assert.equal(records.find(r => r.id === 'taimma-2027').status, 'Completed');
   assert.ok(html.includes('The Web Conference 2027 (3)'));
-  assert.ok(html.includes('22 tracks</p>'));
+  assert.ok(html.includes('ICPC 2027 Tool Demonstration (3)'));
+  assert.equal(records.find(r => r.id === 'icpc-2027-tool-demonstration').status, 'Completed');
+  assert.equal(records.find(r => r.id === 'thewebconf-2027').status, 'Completed');
+  assert.equal(records.find(r => r.id === 'ieee-access').papers, 2);
+  assert.ok(html.includes('25 tracks</p>'));
   assert.ok(!html.includes('pending'));
   assert.ok(!html.includes('Count not recorded'));
   assert.ok(!html.includes('Completed manuscript reviews'));
