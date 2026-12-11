@@ -74,3 +74,35 @@ document.querySelector('[data-print]')?.addEventListener('click', () => window.p
 if (location.pathname === '/' && location.hash.startsWith('#/')) {
   location.replace('/notes/' + location.hash);
 }
+
+// One native modal serves every certificate button, including related-paper lists.
+const certificateModal = document.querySelector('#certificate-dialog');
+if (certificateModal) {
+  certificateModal.addEventListener('contextmenu', event => event.preventDefault());
+  certificateModal.addEventListener('dragstart', event => event.preventDefault());
+  let certificateTrigger;
+  document.querySelectorAll('[data-certificate]').forEach(button => {
+    button.addEventListener('click', () => {
+      certificateTrigger = button;
+      certificateModal.querySelector('#certificate-title').textContent = button.dataset.certificateLabel;
+      certificateModal.querySelector('#certificate-document').textContent = button.dataset.certificateDocument;
+      certificateModal.querySelector('#certificate-paper').textContent = button.dataset.certificatePaper;
+      const image = document.createElement('img');
+      image.src = button.dataset.certificateImage;
+      image.alt = button.dataset.certificateAlt;
+      image.draggable = false;
+      certificateModal.querySelector('[data-certificate-preview]').replaceChildren(image);
+      certificateModal.showModal();
+      document.documentElement.classList.add('certificate-open');
+    });
+  });
+  certificateModal.querySelector('[data-certificate-close]').addEventListener('click', () => certificateModal.close());
+  certificateModal.addEventListener('click', event => {
+    const box = certificateModal.getBoundingClientRect();
+    if (event.target === certificateModal && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) certificateModal.close();
+  });
+  certificateModal.addEventListener('close', () => {
+    document.documentElement.classList.remove('certificate-open');
+    certificateTrigger?.focus();
+  });
+}

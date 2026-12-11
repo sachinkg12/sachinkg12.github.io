@@ -23,6 +23,10 @@ if(new Set(d.papers.map(p=>p.id)).size!==d.papers.length)throw Error('Duplicate 
 for(const p of d.papers) {
   if(!['Published','Accepted','Preprint'].includes(p.status))throw Error('Unrecognized paper status: '+p.id);
   if(!p.title||!p.authors||!p.url?.startsWith('https://'))throw Error('Incomplete paper: '+p.id);
+  for(const c of p.certificates ?? []) {
+    if(!['acceptance','presentation','attendance'].includes(c.kind)||!c.documentTitle||!c.alt)throw Error('Invalid certificate details: '+p.id);
+    if(!/^\/assets\/certificate-[a-z0-9-]+\.png$/.test(c.image))throw Error('Invalid certificate file path: '+p.id);
+  }
 }
 if(new Set(d.service.map(s=>s.id)).size!==d.service.length)throw Error('Duplicate research-service record');
 for(const s of d.service){
@@ -35,7 +39,8 @@ for(const p of d.projects)pages.set(`/projects/${p.slug}/`,projectPage(p,d));
 for(const [url,html]of pages){const dest=path.join(out,url.endsWith('/')?url+'index.html':url);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,html);}
 await fs.mkdir(path.join(out,'assets'),{recursive:true});
 // Explicit public assets keep design references, source records, and unused artwork out of the deployed site.
-const assets=['sachin-gupta.webp','sachin-gupta.jpg','sachin-desk-illustration.webp','heaplens-intellij-histogram.webp','heaplens-intellij-secondary.webp','favicon.svg','social-card.svg','social-card.png'];
+const assets=['sachin-gupta.webp','sachin-gupta.jpg','sachin-desk-illustration.webp','heaplens-intellij-histogram.webp','heaplens-intellij-secondary.webp','favicon.svg','social-card.svg','social-card.png',...new Set(d.papers.filter(p=>p.logo).map(p=>{if(!/^\/assets\/[a-z0-9-]+\.(png|jpg|svg|webp)$/.test(p.logo))throw Error('Invalid venue artwork path');return p.logo.slice('/assets/'.length)}))];
+assets.push(...new Set(d.papers.flatMap(p=>(p.certificates ?? []).map(c=>c.image)).map(url=>url.slice('/assets/'.length))));
 for(const asset of assets)await fs.copyFile(path.join(root,'assets',asset),path.join(out,'assets',asset));
 for(const {source,name,bytes} of browserAssets){
   await fs.writeFile(path.join(out,'assets',name),bytes);

@@ -32,3 +32,17 @@
 .mentee-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0}.mentee-quotes figure{margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}.mentee-quotes blockquote{margin:0 0 18px;font-size:18px;line-height:1.6}.mentee-quotes figcaption{font-size:12px;line-height:1.7}@media(max-width:760px){.mentee-quotes{grid-template-columns:1fr;gap:28px}}
 
 .media-mention{border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:24px}.media-mention h3{font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1.25}.media-mention h3 a:hover{text-decoration:underline;text-underline-offset:5px}.media-mention>p:not(.meta){max-width:850px;color:var(--muted)}
+
+/* Certificate documents retain their original appearance inside a native dialog. */
+.paper-links .certificate-trigger{border:1px solid #d5b34d;border-radius:999px;background:var(--yellow);color:#202020;min-height:44px;padding:8px 16px;font-weight:600;line-height:1.35}
+.paper-links .certificate-trigger:hover{background:#ebc24f}
+html.certificate-open{overflow:hidden}
+.certificate-dialog{width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:white;overflow:hidden;box-shadow:0 20px 80px #0004}
+.certificate-dialog::backdrop{background:#000a}
+.certificate-header{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.certificate-header h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}.certificate-header p{margin:0}
+.certificate-header button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:white;color:var(--ink);white-space:nowrap}
+.certificate-paper{margin:0;padding:14px 24px;font-size:14px;line-height:1.5}
+.certificate-preview{max-height:calc(100dvh - 220px);overflow:auto;background:#f5f5f3;padding:16px}.certificate-preview img{display:block;width:100%;height:auto;margin:auto;background:white}
+.certificate-footer{padding:14px 24px;border-top:1px solid var(--line);font-size:14px}.certificate-footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.certificate-header{padding:14px;gap:12px}.certificate-header h2{font-size:20px}.certificate-paper{padding:12px 14px}.certificate-preview{padding:6px}.certificate-footer{padding:12px 14px}}
