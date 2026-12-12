@@ -1,7 +1,9 @@
 export const serviceStatuses = ['Completed', 'Pending', 'Appointed'];
 
+const roleCategories = new Map([['Area chair','chairs'],['Session chair','sessions']]);
+
 export function serviceCategory(record) {
-  return record.type === 'Artifact evaluation' ? 'artifacts' : record.role === 'Area chair' ? 'chairs' : 'reviewing';
+  return record.type === 'Artifact evaluation' ? 'artifacts' : roleCategories.get(record.role) || 'reviewing';
 }
 
 export const completedService = records => records.filter(record => record.status === 'Completed');
@@ -11,6 +13,7 @@ export const paperReviews = records => records.filter(record => serviceCategory(
 export const committeeAppointments = records => records.filter(record => serviceCategory(record) === 'reviewing' && record.papers === null);
 
 export function serviceWorkload(record) {
+  if (record.sessions?.length) return `${record.sessions.length} sessions · ${record.sessions.reduce((n,s)=>n+s.papers.length,0)} presentations`;
   if (record.papers === null) return '-';
   const unit = record.workloadUnit || (serviceCategory(record) === 'artifacts' ? 'artifact' : serviceCategory(record) === 'chairs' ? 'submission' : 'paper');
   return `${record.papers} ${unit}${record.papers === 1 ? '' : 's'}`;
@@ -31,8 +34,9 @@ export function serviceSummary(records) {
 
 export function serviceSections(records) {
   return [
+    { id: 'sessions', title: 'Session chairing', layout: 'sessions', records: records.filter(record => serviceCategory(record) === 'sessions') },
+    { id: 'chairs', title: 'Area chairing', layout: 'chairs', records: records.filter(record => serviceCategory(record) === 'chairs') },
     { id: 'appointments', title: 'Committee appointments', records: committeeAppointments(records) },
-    { id: 'chairs', title: 'Area-chair work', records: records.filter(record => serviceCategory(record) === 'chairs') },
     { id: 'reviewing', title: 'Paper reviewing & program committees', records: paperReviews(records) },
     { id: 'artifacts', title: 'Artifact evaluation', records: records.filter(record => serviceCategory(record) === 'artifacts') },
   ].filter(section => section.records.length);

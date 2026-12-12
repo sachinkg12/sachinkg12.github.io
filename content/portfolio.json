@@ -390,7 +390,7 @@
     },
     {
       "id": "financial-sms",
-      "short": "Evaluating financial SMS alerts",
+      "short": "ScamShield",
       "title": "Default Zero-Shot LLM APIs Over-Flag Indian Financial SMS: A Policy-Aligned Benchmark and Template-Level Pre-Deployment Audit",
       "authors": "Sachin Gupta",
       "venue": "GroundLM 2026 · Workshop at EMNLP",
@@ -407,7 +407,8 @@
       ],
       "publishedDate": "2026-10",
       "logo": "/assets/venue-groundlm-2026.png",
-      "logoAlt": "GroundLM 2026 workshop at EMNLP 2026 banner"
+      "logoAlt": "GroundLM 2026 workshop at EMNLP 2026 banner",
+      "projectName": "ScamShield"
     },
     {
       "id": "evicalc",
@@ -660,6 +661,85 @@
     }
   ],
   "service": [
+    {
+      "id": "ieee-bigdata-2026-session-chair",
+      "parent": "IEEE",
+      "title": "IEEE BigData 2026",
+      "role": "Session chair",
+      "type": "Session chairing",
+      "papers": null,
+      "date": "2026-12-16",
+      "dateLabel": "Scheduled 16 December 2026",
+      "url": "https://bigdataieee.org/BigData2026/assets/docs/ieee-bigdata-2026-program-schedule.pdf?v=20261202-02",
+      "scope": "Main-conference technical sessions · Phoenix, Arizona",
+      "status": "Appointed",
+      "writeup": "https://www.guptasachinn.com/activities/ieee-bigdata-2026-session-chair",
+      "description": "Sachin Gupta is scheduled to chair two IEEE BigData 2026 technical sessions in Phoenix on 16 December, covering seven research presentations. The sessions cover language-model systems, agent-based data processing, and data management methods. As session chair, Sachin will introduce speakers, keep presentations on schedule, and moderate questions and discussion.",
+      "sessions": [
+        {
+          "code": "D2S1",
+          "title": "Language Models, Agents and Retrieval 4",
+          "time": "10:30–12:00",
+          "room": "Phoenix B",
+          "programPage": 36,
+          "papers": [
+            {
+              "id": "BigD876",
+              "time": "10:30–10:55",
+              "title": "Adaptive SLO-Aware Admission Control for Multi-Tenant Managed LLM Gateways",
+              "topic": "Admission control for shared LLM gateways"
+            },
+            {
+              "id": "BigD405",
+              "time": "10:55–11:10",
+              "title": "Prompt-Free Continuous Control of LLM Response Behavior via LoRA Effective-Update Directions",
+              "topic": "Controlling LLM response behavior with LoRA"
+            },
+            {
+              "id": "BigD894",
+              "time": "11:10–11:35",
+              "title": "ChemDIRT: A Diversified Instruction, Representation, and Task Benchmark for Robust Chemistry-LLM Evaluation",
+              "topic": "Evaluating language models for chemistry"
+            },
+            {
+              "id": "BigD1098",
+              "time": "11:35–12:00",
+              "title": "PAMS: Preconditioned Activation-Metric Subspace for Zeroth-Order LLM Fine-tuning",
+              "topic": "Zeroth-order LLM fine-tuning"
+            }
+          ]
+        },
+        {
+          "code": "D2S8",
+          "title": "Data Management and Infrastructure 4",
+          "time": "14:30–15:30",
+          "room": "Alhambra",
+          "programPage": 38,
+          "papers": [
+            {
+              "id": "BigD488",
+              "time": "14:30–14:45",
+              "title": "ContextMVI-Agent: An Event-Driven Multi-Agent Framework for Semantic Structuring of Tabular Data from Metadata",
+              "topic": "Multi-agent structuring of tabular data"
+            },
+            {
+              "id": "BigD550",
+              "time": "14:45–15:10",
+              "title": "Semantic Reconciliation and Declarative Analytics over Heterogeneous In Situ Sensor Networks",
+              "topic": "Reconciling and querying heterogeneous sensor networks"
+            },
+            {
+              "id": "BigD335",
+              "time": "15:10–15:25",
+              "title": "RACT: Retrieval Augmented Column-Table Learning for Multi-Table Schema Matching",
+              "topic": "Retrieval-augmented schema matching",
+              "programPage": 39
+            }
+          ]
+        }
+      ],
+      "timezone": "MST (UTC−07:00)"
+    },
     {
       "id": "neurips-aiwild-2026",
       "parent": "NeurIPS",

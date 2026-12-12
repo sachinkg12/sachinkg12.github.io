@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { serviceSummary, serviceWorkload, serviceSections } from '../site/service.mjs';
+import { serviceSummary, serviceWorkload, serviceSections, committeeAppointments } from '../site/service.mjs';
 import { renderCvService } from '../site/cv-service.mjs';
 
 test('public totals include all paper workloads while preserving completion metadata', () => {
@@ -31,15 +31,15 @@ test('unknown appointment workloads remain unknown and recorded scope is preserv
 test('the reconciled service inventory and CV include every active role without CPAL', () => {
   const records = JSON.parse(readFileSync(new URL('../content/portfolio.json', import.meta.url))).service;
   const summary = serviceSummary(records);
-  assert.equal(summary.roles, 31);
+  assert.equal(summary.roles, 32);
   assert.equal(summary.completedReviewCount, 77);
   assert.equal(summary.pendingReviewCount, 0);
   assert.equal(summary.manuscriptReviewCount, 77);
-  assert.equal(summary.activeRoles, 1);
+  assert.equal(summary.activeRoles, 2);
   assert.equal(records.find(r => r.id === 'southeastcon-2027').papers, 13);
   assert.equal(records.some(r => /cpal/i.test(r.id)), false);
   const html = renderCvService(records);
-  for (const record of records.filter(r => r.papers === null)) {
+  for (const record of committeeAppointments(records)) {
     assert.ok(html.includes(`data-cv-appointment="${record.id}"`));
   }
   assert.ok(html.includes('IEEE SoutheastCon 2027 (13)'));
