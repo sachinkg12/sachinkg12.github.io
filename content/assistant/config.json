@@ -1,0 +1,145 @@
+{
+  "name": "Ask about Sachin",
+  "subtitle": "A guide to this portfolio",
+  "greeting": "Hi! I’m Sachin’s portfolio guide. I can help you find his papers, projects, talks, and mentoring work. What would you like to explore?",
+  "disclosure": "Answers from this portfolio. Questions stay in your browser.",
+  "avatar": "/assets/assistant-sachin.webp",
+  "suggestions": [
+    "Who is Sachin?",
+    "What is HeapLens?",
+    "Show me accepted papers",
+    "How can I book mentoring?"
+  ],
+  "stopWords": [
+    "a",
+    "an",
+    "the",
+    "is",
+    "are",
+    "was",
+    "be",
+    "been",
+    "do",
+    "does",
+    "did",
+    "i",
+    "me",
+    "my",
+    "you",
+    "your",
+    "he",
+    "his",
+    "him",
+    "this",
+    "that",
+    "to",
+    "of",
+    "in",
+    "on",
+    "at",
+    "for",
+    "from",
+    "with",
+    "and",
+    "or",
+    "about",
+    "tell",
+    "show",
+    "please",
+    "can",
+    "could",
+    "would",
+    "what",
+    "which",
+    "who",
+    "how",
+    "many",
+    "much",
+    "has",
+    "have",
+    "there",
+    "sachin",
+    "gupta",
+    "where",
+    "when",
+    "find",
+    "learn",
+    "more",
+    "list",
+    "its",
+    "it"
+  ],
+  "synonyms": {
+    "articles": [
+      "writing"
+    ],
+    "blogs": [
+      "writing"
+    ],
+    "blog": [
+      "writing"
+    ],
+    "publications": [
+      "papers"
+    ],
+    "research": [
+      "papers"
+    ],
+    "paper": [
+      "papers"
+    ],
+    "presentations": [
+      "talks"
+    ],
+    "speaking": [
+      "talks"
+    ],
+    "keynotes": [
+      "keynote"
+    ],
+    "mentor": [
+      "mentoring"
+    ],
+    "mentorship": [
+      "mentoring"
+    ],
+    "mentee": [
+      "mentoring"
+    ],
+    "reviewer": [
+      "reviewing"
+    ],
+    "reviews": [
+      "reviewing"
+    ],
+    "review": [
+      "reviewing"
+    ],
+    "work": [
+      "career"
+    ],
+    "experience": [
+      "career"
+    ],
+    "email": [
+      "contact"
+    ],
+    "reach": [
+      "contact"
+    ],
+    "trusted": [
+      "trustworthy"
+    ],
+    "java": [
+      "jvm"
+    ]
+  },
+  "appearance": {
+    "position": "left",
+    "launcher": "character",
+    "motion": "gentle",
+    "character": "/assets/assistant-sachin-character.webp",
+    "draggable": true
+  },
+  "launcherLabel": "Open Sachin’s portfolio guide"
+}

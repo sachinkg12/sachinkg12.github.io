@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {serviceStatuses} from '../site/service.mjs';
+import {buildPortfolioKnowledge} from '../site/assistant/content.mjs';
 import {home,projectsPage,researchPage,speakingPage,aboutPage,cvPage,projectPage,notFound,bibtex,researchServicePage} from '../site/templates.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'dist');
@@ -17,6 +18,14 @@ for(const [key,source] of [['css','site.css'],['js','site.js'],['cvCss','cv.css'
   browserAssets.push({source,name,bytes});
   d.assets[key]='/assets/'+name;
 }
+// Optional feature assets are versioned together; the widget is independent of page templates.
+const assistantConfig=JSON.parse(await fs.readFile(path.join(root,'content/assistant/config.json'),'utf8'));
+const knowledge=JSON.stringify(buildPortfolioKnowledge(d,assistantConfig));
+const assistantFiles=await Promise.all(['widget.mjs','search.mjs','character.mjs','widget.css'].map(async name=>({name,bytes:await fs.readFile(path.join(root,'site/assistant',name))})));
+const assistantHash=createHash('sha256').update(knowledge);
+for(const file of assistantFiles)assistantHash.update(file.bytes);
+const assistantPath='assets/assistant/'+assistantHash.digest('hex').slice(0,12);
+d.assistant={module:'/'+assistantPath+'/widget.mjs',knowledge:'/'+assistantPath+'/knowledge.json'};
 const cvTemplate=await fs.readFile(path.join(root,'site/cv.html'),'utf8');
 if(new Set(d.projects.map(p=>p.slug)).size!==d.projects.length)throw Error('Duplicate project slug');
 if(new Set(d.papers.map(p=>p.id)).size!==d.papers.length)throw Error('Duplicate paper ID');
@@ -38,8 +47,11 @@ const pages=new Map([['/',home(d)],['/projects/',projectsPage(d)],['/research/',
 for(const p of d.projects)pages.set(`/projects/${p.slug}/`,projectPage(p,d));
 for(const [url,html]of pages){const dest=path.join(out,url.endsWith('/')?url+'index.html':url);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,html);}
 await fs.mkdir(path.join(out,'assets'),{recursive:true});
+await fs.mkdir(path.join(out,assistantPath),{recursive:true});
+await fs.writeFile(path.join(out,assistantPath,'knowledge.json'),knowledge);
+for(const file of assistantFiles)await fs.writeFile(path.join(out,assistantPath,file.name),file.bytes);
 // Explicit public assets keep design references, source records, and unused artwork out of the deployed site.
-const assets=['sachin-gupta.webp','sachin-gupta.jpg','sachin-desk-illustration.webp','heaplens-intellij-histogram.webp','heaplens-intellij-secondary.webp','favicon.svg','social-card.svg','social-card.png',...new Set(d.papers.filter(p=>p.logo).map(p=>{if(!/^\/assets\/[a-z0-9-]+\.(png|jpg|svg|webp)$/.test(p.logo))throw Error('Invalid venue artwork path');return p.logo.slice('/assets/'.length)}))];
+const assets=['assistant-sachin-character.webp','assistant-sachin.webp','sachin-gupta.webp','sachin-gupta.jpg','sachin-desk-illustration.webp','heaplens-intellij-histogram.webp','heaplens-intellij-secondary.webp','favicon.svg','social-card.svg','social-card.png',...new Set(d.papers.filter(p=>p.logo).map(p=>{if(!/^\/assets\/[a-z0-9-]+\.(png|jpg|svg|webp)$/.test(p.logo))throw Error('Invalid venue artwork path');return p.logo.slice('/assets/'.length)}))];
 assets.push(...new Set(d.papers.flatMap(p=>(p.certificates ?? []).map(c=>c.image)).map(url=>url.slice('/assets/'.length))));
 for(const asset of assets)await fs.copyFile(path.join(root,'assets',asset),path.join(out,'assets',asset));
 for(const {source,name,bytes} of browserAssets){
