@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {serviceStatuses} from '../site/service.mjs';
+import {serviceCategory,serviceStatuses} from '../site/service.mjs';
 import {buildPortfolioKnowledge} from '../site/assistant/content.mjs';
 import {home,projectsPage,researchPage,speakingPage,aboutPage,cvPage,projectPage,notFound,bibtex,researchServicePage} from '../site/templates.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -40,7 +40,11 @@ for(const p of d.papers) {
 if(new Set(d.service.map(s=>s.id)).size!==d.service.length)throw Error('Duplicate research-service record');
 for(const s of d.service){
   if(!serviceStatuses.includes(s.status)||!s.url?.startsWith('https://')||(!s.date&&!s.dateLabel))throw Error('Invalid service record: '+s.id);
-  if(s.papers===null?s.status!=='Appointed':!Number.isInteger(s.papers)||s.papers<0)throw Error('Invalid service workload: '+s.id);
+  const hasSessionWorkload = serviceCategory(s) === 'sessions' && Array.isArray(s.sessions) && s.sessions.length > 0;
+  const validWorkload = s.papers === null
+    ? s.status === 'Appointed' || hasSessionWorkload
+    : Number.isInteger(s.papers) && s.papers >= 0;
+  if(!validWorkload)throw Error('Invalid service workload: '+s.id);
 }
 await fs.rm(out,{recursive:true,force:true});await fs.mkdir(out,{recursive:true});
 const pages=new Map([['/',home(d)],['/projects/',projectsPage(d)],['/research/',researchPage(d)],['/research-service/',researchServicePage(d)],['/speaking/',speakingPage(d)],['/about/',aboutPage(d)],['/cv/',cvPage(d,cvTemplate)],['/404.html',notFound(d)]]);

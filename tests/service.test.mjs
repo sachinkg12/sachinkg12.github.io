@@ -35,7 +35,7 @@ test('the reconciled service inventory and CV include every active role without 
   assert.equal(summary.completedReviewCount, 77);
   assert.equal(summary.pendingReviewCount, 0);
   assert.equal(summary.manuscriptReviewCount, 77);
-  assert.equal(summary.activeRoles, 2);
+  assert.equal(summary.activeRoles, 1);
   assert.equal(records.find(r => r.id === 'southeastcon-2027').papers, 13);
   assert.equal(records.some(r => /cpal/i.test(r.id)), false);
   const html = renderCvService(records);

@@ -61,8 +61,9 @@ test('current session-chair service and ScamShield naming enter the assistant wi
   assert.equal(config.appearance.walkSheet,undefined);
   const chair=await provider.answer('IEEE BigData session chair');
   assert.equal(chair.sources[0].href,'https://www.guptasachinn.com/activities/ieee-bigdata-2026-session-chair');
-  assert.match(chair.text,/Scheduled 16 December 2026/);
-  assert.match(chair.text,/two IEEE BigData 2026 technical sessions/);
+  assert.match(chair.text,/Status: Completed/);
+  assert.match(chair.text,/16 December 2026/);
+  assert.match(chair.text,/chaired two IEEE BigData 2026 technical sessions/);
   assert.match(chair.text,/seven research presentations/);
   assert.match(chair.text,/D2S1/);assert.match(chair.text,/D2S8/);
   assert.match(chair.text,/MST/);

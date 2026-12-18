@@ -1,5 +1,5 @@
 import { personSchema, profileSchema } from './seo.mjs';
-import { serviceWorkload, serviceSummary, serviceSections } from './service.mjs';
+import { serviceCategory, serviceWorkload, serviceSummary, serviceSections } from './service.mjs';
 import { renderCvService } from './cv-service.mjs';
 import { renderSessionChairing } from './session-chair.mjs';
 import { renderAreaChairing } from './area-chair.mjs';
@@ -11,6 +11,7 @@ const label = status => status === 'Preprint' ? 'Preprints' : status === 'Accept
 const key = status => status.toLowerCase();
 const link = (url, text, cls = 'text-link', extra = '') => `<a href="${e(url)}"${cls ? ` class="${cls}"` : ''}${extra}>${e(text)}</a>`;
 const date = value => new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+const month = value => new Intl.DateTimeFormat('en-US', {month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'-01T12:00:00Z'));
 export const citation = p => `${p.authors}. ${p.year}. ${p.title}. ${p.venueFull || p.venue}${p.pages ? `, pp. ${p.pages}` : ''}. ${p.status === 'Published' ? '' : p.status + '. '}${p.url}`;
 export const bibtex = p => `@${p.status === 'Published' ? 'inproceedings' : 'misc'}{gupta${p.year}${p.id.replace(/[^a-z0-9]/gi,'')},\n  title = {${p.title}},\n  author = {${p.authors}},\n  year = {${p.year}},\n  ${p.status === 'Published' ? 'booktitle' : 'note'} = {${p.venueFull || p.venue}${p.status !== 'Published' ? '; '+p.status : ''}},\n  url = {${p.url}}${p.doi ? ',\n  doi = {'+p.doi+'}' : ''}\n}\n`;
 
@@ -97,15 +98,35 @@ function serviceStats(d) {
   const groups=[['Service roles',counts.roles],['Manuscript reviews',counts.manuscriptReviewCount],['Area-chair submissions',counts.areaChairSubmissionCount],['Artifact evaluation roles',counts.artifactRoles]];
   return `<dl class="service-stats">${groups.map(([name,n])=>`<div><dt>${e(name)}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 }
+const chairRoleAnchors = new Map([['sessions','session-chairing'],['chairs','service-chairs']]);
+
+function chairRolesPreview(records) {
+  const chairs = records.filter(record => chairRoleAnchors.has(serviceCategory(record)));
+  if (!chairs.length) return '';
+  const viewLabel = chairs.length === 2 ? 'View both chair roles' : 'View chair roles';
+  const cards = chairs.map(record => {
+    const anchor = chairRoleAnchors.get(serviceCategory(record));
+    const displayDate = record.dateLabel ?? (record.date ? month(record.date.slice(0,7)) : '');
+    return `<li data-service-id="${e(record.id)}" data-service-status="${e(record.status)}"><a href="/research-service/#${anchor}">
+      <div class="chair-role-meta"><span>${e(record.role)}</span>${record.date ? `<time datetime="${e(record.date)}">${e(displayDate)}</time>` : e(displayDate)}</div>
+      <h3>${e(record.title)}</h3>
+      <p>${e(record.scope)}</p>
+      <strong>${e(serviceWorkload(record))}</strong>
+    </a></li>`;
+  }).join('');
+  return `<section class="section" id="session-chairing" aria-labelledby="chair-roles"><div class="section-heading"><h2 id="chair-roles">Chair <span class="serif">roles</span></h2>${link('/research-service/#chair-roles',viewLabel,'section-cta')}</div><ul class="service-list chair-role-list">${cards}</ul></section>`;
+}
+
 function researchServicePreview(d,{id='research-service'}={}) {
-  const selected=['groundlm-2026-area-chair','neurips-aiwild-2026','emnlp-2026-industry','ieee-access','ase-ae','cav-ae'].map(id=>d.service.find(s=>s.id===id));
-  return renderSessionChairing(d.service,{compact:true})+`<section class="section" id="${e(id)}" aria-labelledby="community-title"><div class="section-heading"><h2 id="community-title">Research <span class="serif">service</span></h2>${link('/research-service/',`View all ${d.service.length} roles`,'section-cta')}</div><p class="muted" style="max-width:780px">Session chairing, area-chair work, paper reviewing, program committees, and artifact evaluation across conferences, workshops, and journals.</p>${serviceStats(d)}<ul class="service-list">${selected.map(s=>`<li><a href="${e(s.writeup)}"><strong>${e(s.title)}</strong><span>${e(s.role)}</span><span class="service-preview-meta">${e(s.scope)} · ${e(serviceWorkload(s))}</span></a></li>`).join('')}</ul></section>`;
+  const selected=['neurips-aiwild-2026','emnlp-2026-industry','ieee-access','ase-ae','cav-ae'].map(id=>d.service.find(s=>s.id===id));
+  return chairRolesPreview(d.service)+`<section class="section" id="${e(id)}" aria-labelledby="community-title"><div class="section-heading"><h2 id="community-title">Research <span class="serif">service</span></h2>${link('/research-service/',`View all ${d.service.length} roles`,'section-cta')}</div><p class="muted" style="max-width:780px">Paper reviewing, program committees, and artifact evaluation across conferences, workshops, and journals.</p>${serviceStats(d)}<ul class="service-list">${selected.map(s=>`<li><a href="${e(s.writeup)}"><strong>${e(s.title)}</strong><span>${e(s.role)}</span><span class="service-preview-meta">${e(s.scope)} · ${e(serviceWorkload(s))}</span></a></li>`).join('')}</ul></section>`;
 }
 function community(d){return mentorship(d)+researchServicePreview(d);}
 export function researchServicePage(d) {
-  const sectionRenderers={sessions:renderSessionChairing,chairs:renderAreaChairing};
-  const tables=serviceSections(d.service).map(group=>sectionRenderers[group.layout]?.(group.records) ?? `<section class="service-group" aria-labelledby="service-${group.id}"><div class="group-heading"><h2 id="service-${group.id}">${e(group.title)}</h2><p>${group.records.length} ${group.records.length===1?'role':'roles'}</p></div><table class="service-table"><thead><tr><th scope="col">Venue</th><th scope="col">Role</th><th scope="col">Workload</th><th scope="col">Date</th></tr></thead><tbody>${group.records.map(s=>`<tr data-service-id="${e(s.id)}" data-service-status="${e(s.status)}"><td class="service-venue">${link(s.url,s.title,'service-venue-link')}<span class="service-venue-scope">${e(s.scope.includes(s.parent)?s.scope:s.parent+' · '+s.scope)}</span>${link(s.writeup,'Role note','text-link service-note',` aria-label="Read about ${e(s.role)} at ${e(s.title)}"`)}</td><td data-label="Role">${e(s.role)}</td><td data-label="Workload">${e(serviceWorkload(s))}</td><td data-label="Date">${s.date?`<time datetime="${e(s.date)}">${e(date(s.date))}</time>`:e(s.dateLabel)}</td></tr>`).join('')}</tbody></table></section>`).join('');
-  return shell({title:'Research service — Sachin Gupta',description:`Sachin Gupta's research service: ${serviceSummary(d.service).completedReviewCount} completed manuscript reviews, and scheduled IEEE BigData 2026 session chairing, alongside area-chair, committee, and artifact-evaluation roles.`,path:'/research-service/',active:'research',d,body:`<header class="page-header"><p class="eyebrow">Chairing, reviewing & committee service</p><h1>Research <span class="serif">service.</span></h1><p class="lead">Sachin Gupta’s session chairing, paper reviewing, committee appointments, and artifact evaluation across conferences, workshops, and journals.</p><nav class="link-list" aria-label="Research sections">${link('/research/','Research papers')}${link('/research-service/','Research service','text-link',' aria-current="page"')}${link('/about/#mentorship','Mentorship')}</nav></header>${serviceStats(d)}${tables}<p class="research-note">Session presentations, manuscript reviews, area-chair submissions, and artifact evaluations are listed separately.</p>`});
+  const chairDetails = renderSessionChairing(d.service,{headingLevel:3}) + renderAreaChairing(d.service,{headingLevel:3});
+  const chairs = chairDetails ? `<section id="chair-roles" class="section" aria-labelledby="chair-roles-title"><div class="section-heading"><h2 id="chair-roles-title">Chair <span class="serif">roles</span></h2></div>${chairDetails}</section>` : '';
+  const tables=serviceSections(d.service).filter(group=>!chairRoleAnchors.has(group.id)).map(group=>`<section class="service-group" aria-labelledby="service-${group.id}"><div class="group-heading"><h2 id="service-${group.id}">${e(group.title)}</h2><p>${group.records.length} ${group.records.length===1?'role':'roles'}</p></div><table class="service-table"><thead><tr><th scope="col">Venue</th><th scope="col">Role</th><th scope="col">Workload</th><th scope="col">Date</th></tr></thead><tbody>${group.records.map(s=>`<tr data-service-id="${e(s.id)}" data-service-status="${e(s.status)}"><td class="service-venue">${link(s.url,s.title,'service-venue-link')}<span class="service-venue-scope">${e(s.scope.includes(s.parent)?s.scope:s.parent+' · '+s.scope)}</span>${link(s.writeup,'Role note','text-link service-note',` aria-label="Read about ${e(s.role)} at ${e(s.title)}"`)}</td><td data-label="Role">${e(s.role)}</td><td data-label="Workload">${e(serviceWorkload(s))}</td><td data-label="Date">${s.date?`<time datetime="${e(s.date)}">${e(date(s.date))}</time>`:e(s.dateLabel)}</td></tr>`).join('')}</tbody></table></section>`).join('');
+  return shell({title:'Research service — Sachin Gupta',description:`Sachin Gupta's research service: ${serviceSummary(d.service).completedReviewCount} completed manuscript reviews and session chairing at IEEE BigData 2026, alongside area-chair, committee, and artifact-evaluation roles.`,path:'/research-service/',active:'research',d,body:`<header class="page-header"><p class="eyebrow">Chairing, reviewing & committee service</p><h1>Research <span class="serif">service.</span></h1><p class="lead">Sachin Gupta’s session chairing, paper reviewing, committee appointments, and artifact evaluation across conferences, workshops, and journals.</p><nav class="link-list" aria-label="Research sections">${link('/research/','Research papers')}${link('/research-service/','Research service','text-link',' aria-current="page"')}${link('/about/#mentorship','Mentorship')}</nav></header>${serviceStats(d)}${chairs}${tables}<p class="research-note">Session presentations, manuscript reviews, area-chair submissions, and artifact evaluations are listed separately.</p>`});
 }
 export function home(d) {
   const pub = d.papers.filter(p=>p.status==='Published');

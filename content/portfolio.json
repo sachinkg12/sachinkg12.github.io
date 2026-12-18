@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-18",
   "person": {
     "name": "Sachin Gupta",
     "role": "Backend engineer & independent researcher",
@@ -669,12 +669,12 @@
       "type": "Session chairing",
       "papers": null,
       "date": "2026-12-16",
-      "dateLabel": "Scheduled 16 December 2026",
+      "dateLabel": "16 December 2026",
       "url": "https://bigdataieee.org/BigData2026/assets/docs/ieee-bigdata-2026-program-schedule.pdf?v=20261202-02",
       "scope": "Main-conference technical sessions · Phoenix, Arizona",
-      "status": "Appointed",
+      "status": "Completed",
       "writeup": "https://www.guptasachinn.com/activities/ieee-bigdata-2026-session-chair",
-      "description": "Sachin Gupta is scheduled to chair two IEEE BigData 2026 technical sessions in Phoenix on 16 December, covering seven research presentations. The sessions cover language-model systems, agent-based data processing, and data management methods. As session chair, Sachin will introduce speakers, keep presentations on schedule, and moderate questions and discussion.",
+      "description": "Sachin Gupta chaired two IEEE BigData 2026 technical sessions in Phoenix on 16 December 2026, with seven research presentations on the program. The sessions covered language-model systems, agent-based data processing, and data management methods. Sachin introduced speakers, managed presentation timing, and moderated the discussion.",
       "sessions": [
         {
           "code": "D2S1",
